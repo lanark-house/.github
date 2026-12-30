@@ -1,12 +1,592 @@
-## Hi there 👋
+# lanark.house
 
-<!--
+A one-household engineering team in Lanark Landing, Airdrie, Alberta — building its own infrastructure end to end: the network, the cluster, the images, the dashboards, and the agents that help run it all. GitLab is the source of truth; GitHub is the public mirror.
 
-**Here are some ideas to get you started:**
+### What we're working on
 
-🙋‍♀️ A short introduction - what is your organization all about?
-🌈 Contribution guidelines - how can the community get involved?
-👩‍💻 Useful resources - where can the community find your docs? Is there anything else the community should know?
-🍿 Fun facts - what does your team eat for breakfast?
-🧙 Remember, you can do mighty things with the power of [Markdown](https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
--->
+```mermaid
+graph TD;
+    A[lanark.house] --> B[Infrastructure as code<br/>tofu.iac — OpenTofu + Terragrunt];
+    A --> C[Kubernetes cluster<br/>Talos Linux, GitOps with Flux];
+    A --> D[router-01<br/>a home router built on bootc];
+    A --> E[images<br/>container images, attested with full provenance];
+    A --> F[dashboards<br/>a wall Frame for the house, fed by Home Assistant];
+    A --> G[pico<br/>small cloud functions];
+    A --> H[Agents and robots];
+    H --> I[Shinatama — a self-hosted home agent];
+    H --> J[Buddy — a StackChan desktop robot];
+    A --> K[chromium.bootc<br/>a bootc base image for kiosk displays];
+    A --> L[Turbo Robot<br/>a multisite blog engine];
+```
+
+- **[tofu.iac](https://github.com/lanark-house/tofu.iac)** — everything as code: Cloudflare, GitLab, GitHub, AWS identity, and the Talos cluster itself, backfilled until the plan shows no changes.
+- **The cluster** — a Talos Linux Kubernetes cluster at home, GitOps-driven from the `k8s` repo: operators in one layer, their configuration in the next, and every first-party app owning its own manifests.
+- **router-01** — a from-scratch home router on a bootc worker: it routes, profiles the IoT gear by SNI, and shapes the devices that haven't earned trust.
+- **[images](https://github.com/lanark-house/images)** — the cluster's container images (backup, pdsadmin, ssh-client, vscode-tunnel), built by GitHub Actions with SHA-pinned actions and provenance/SBOM attestation.
+- **[dashboards](https://github.com/lanark-house/dashboards)** — custom dashboards for the house, including a portrait wall Frame that shows weather, climate, lights, and presence from Home Assistant.
+- **[chromium.bootc](https://github.com/lanark-house/chromium.bootc)** — the bootc base image the kiosk displays build on.
+- **pico** — small cloud functions, kept tiny on purpose.
+- **Agents** — a self-hosted personal agent stack, a StackChan desktop robot that keeps an audio journal, and a multisite blog engine that publishes the household's sites.
+
+### Where we are
+
+One community, in the southeast corner of Airdrie. The polygon is the City of Airdrie's own Lanark neighbourhood boundary, from its [open data](https://data-airdrie.opendata.arcgis.com/) — the point is the community's centre, not anyone's house.
+
+```geojson
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Lanark (Lanark Landing), Airdrie, Alberta",
+    "source": "City of Airdrie open data, Airdrie Neighbourhoods layer"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -113.97003,
+       51.26345
+      ],
+      [
+       -113.97003,
+       51.26105
+      ],
+      [
+       -113.96936,
+       51.26031
+      ],
+      [
+       -113.96918,
+       51.2601
+      ],
+      [
+       -113.96941,
+       51.26002
+      ],
+      [
+       -113.96934,
+       51.2599
+      ],
+      [
+       -113.96946,
+       51.25986
+      ],
+      [
+       -113.96947,
+       51.25986
+      ],
+      [
+       -113.96949,
+       51.25985
+      ],
+      [
+       -113.9695,
+       51.25985
+      ],
+      [
+       -113.96951,
+       51.25984
+      ],
+      [
+       -113.96951,
+       51.25983
+      ],
+      [
+       -113.96952,
+       51.25983
+      ],
+      [
+       -113.96953,
+       51.25982
+      ],
+      [
+       -113.96954,
+       51.25981
+      ],
+      [
+       -113.96955,
+       51.2598
+      ],
+      [
+       -113.96955,
+       51.25979
+      ],
+      [
+       -113.96956,
+       51.25978
+      ],
+      [
+       -113.96956,
+       51.25977
+      ],
+      [
+       -113.96956,
+       51.25976
+      ],
+      [
+       -113.96956,
+       51.25975
+      ],
+      [
+       -113.96956,
+       51.25974
+      ],
+      [
+       -113.96956,
+       51.25973
+      ],
+      [
+       -113.96955,
+       51.25972
+      ],
+      [
+       -113.96955,
+       51.25971
+      ],
+      [
+       -113.96954,
+       51.25971
+      ],
+      [
+       -113.96953,
+       51.2597
+      ],
+      [
+       -113.96952,
+       51.25969
+      ],
+      [
+       -113.96951,
+       51.25968
+      ],
+      [
+       -113.9695,
+       51.25967
+      ],
+      [
+       -113.96949,
+       51.25967
+      ],
+      [
+       -113.96948,
+       51.25966
+      ],
+      [
+       -113.96946,
+       51.25966
+      ],
+      [
+       -113.96945,
+       51.25965
+      ],
+      [
+       -113.96943,
+       51.25965
+      ],
+      [
+       -113.96942,
+       51.25965
+      ],
+      [
+       -113.9694,
+       51.25964
+      ],
+      [
+       -113.96939,
+       51.25964
+      ],
+      [
+       -113.9694,
+       51.25961
+      ],
+      [
+       -113.96941,
+       51.25958
+      ],
+      [
+       -113.96942,
+       51.25955
+      ],
+      [
+       -113.96941,
+       51.25955
+      ],
+      [
+       -113.9694,
+       51.25955
+      ],
+      [
+       -113.96938,
+       51.25954
+      ],
+      [
+       -113.96936,
+       51.25954
+      ],
+      [
+       -113.96934,
+       51.25953
+      ],
+      [
+       -113.96931,
+       51.25952
+      ],
+      [
+       -113.96929,
+       51.25951
+      ],
+      [
+       -113.96927,
+       51.2595
+      ],
+      [
+       -113.96925,
+       51.25949
+      ],
+      [
+       -113.96924,
+       51.25948
+      ],
+      [
+       -113.96922,
+       51.25946
+      ],
+      [
+       -113.96921,
+       51.25945
+      ],
+      [
+       -113.9692,
+       51.25943
+      ],
+      [
+       -113.96919,
+       51.25942
+      ],
+      [
+       -113.96918,
+       51.2594
+      ],
+      [
+       -113.96915,
+       51.25932
+      ],
+      [
+       -113.96913,
+       51.25924
+      ],
+      [
+       -113.96911,
+       51.25915
+      ],
+      [
+       -113.96911,
+       51.25904
+      ],
+      [
+       -113.96911,
+       51.25894
+      ],
+      [
+       -113.96913,
+       51.25883
+      ],
+      [
+       -113.96917,
+       51.25872
+      ],
+      [
+       -113.96921,
+       51.25862
+      ],
+      [
+       -113.96927,
+       51.25852
+      ],
+      [
+       -113.96927,
+       51.25851
+      ],
+      [
+       -113.96938,
+       51.25834
+      ],
+      [
+       -113.96939,
+       51.25833
+      ],
+      [
+       -113.96939,
+       51.25832
+      ],
+      [
+       -113.9694,
+       51.25831
+      ],
+      [
+       -113.9694,
+       51.25829
+      ],
+      [
+       -113.9694,
+       51.25828
+      ],
+      [
+       -113.9694,
+       51.25827
+      ],
+      [
+       -113.9694,
+       51.25826
+      ],
+      [
+       -113.96939,
+       51.25825
+      ],
+      [
+       -113.96939,
+       51.25823
+      ],
+      [
+       -113.96938,
+       51.25822
+      ],
+      [
+       -113.96937,
+       51.25821
+      ],
+      [
+       -113.96936,
+       51.2582
+      ],
+      [
+       -113.96935,
+       51.25819
+      ],
+      [
+       -113.96934,
+       51.25818
+      ],
+      [
+       -113.96933,
+       51.25817
+      ],
+      [
+       -113.96929,
+       51.25812
+      ],
+      [
+       -113.96925,
+       51.25807
+      ],
+      [
+       -113.96922,
+       51.25802
+      ],
+      [
+       -113.96919,
+       51.25796
+      ],
+      [
+       -113.96918,
+       51.25791
+      ],
+      [
+       -113.96917,
+       51.25785
+      ],
+      [
+       -113.96916,
+       51.25779
+      ],
+      [
+       -113.96917,
+       51.25773
+      ],
+      [
+       -113.96918,
+       51.25768
+      ],
+      [
+       -113.9692,
+       51.25762
+      ],
+      [
+       -113.96923,
+       51.25757
+      ],
+      [
+       -113.96926,
+       51.25752
+      ],
+      [
+       -113.9693,
+       51.25747
+      ],
+      [
+       -113.96934,
+       51.25742
+      ],
+      [
+       -113.96935,
+       51.25741
+      ],
+      [
+       -113.96936,
+       51.25739
+      ],
+      [
+       -113.96937,
+       51.25738
+      ],
+      [
+       -113.96938,
+       51.25737
+      ],
+      [
+       -113.96938,
+       51.25735
+      ],
+      [
+       -113.96938,
+       51.25734
+      ],
+      [
+       -113.96938,
+       51.25733
+      ],
+      [
+       -113.96938,
+       51.25731
+      ],
+      [
+       -113.96938,
+       51.2573
+      ],
+      [
+       -113.96937,
+       51.25727
+      ],
+      [
+       -113.96937,
+       51.25724
+      ],
+      [
+       -113.96937,
+       51.2572
+      ],
+      [
+       -113.96937,
+       51.25717
+      ],
+      [
+       -113.96938,
+       51.25714
+      ],
+      [
+       -113.9694,
+       51.25711
+      ],
+      [
+       -113.96941,
+       51.25708
+      ],
+      [
+       -113.96943,
+       51.25705
+      ],
+      [
+       -113.96946,
+       51.25702
+      ],
+      [
+       -113.96949,
+       51.25699
+      ],
+      [
+       -113.96952,
+       51.25697
+      ],
+      [
+       -113.96956,
+       51.25695
+      ],
+      [
+       -113.96966,
+       51.25688
+      ],
+      [
+       -113.96969,
+       51.25687
+      ],
+      [
+       -113.96972,
+       51.25686
+      ],
+      [
+       -113.96974,
+       51.25685
+      ],
+      [
+       -113.96977,
+       51.25684
+      ],
+      [
+       -113.97004,
+       51.25676
+      ],
+      [
+       -113.97004,
+       51.2562
+      ],
+      [
+       -113.97577,
+       51.2562
+      ],
+      [
+       -113.98153,
+       51.2562
+      ],
+      [
+       -113.98151,
+       51.25941
+      ],
+      [
+       -113.98151,
+       51.25985
+      ],
+      [
+       -113.98152,
+       51.26342
+      ],
+      [
+       -113.98152,
+       51.26343
+      ],
+      [
+       -113.97003,
+       51.26345
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "lanark.house \u2014 somewhere in here"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -113.97557,
+     51.25979
+    ]
+   }
+  }
+ ]
+}
+```
